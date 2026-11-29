@@ -49,4 +49,28 @@ class _LoginScreenState extends State<LoginScreen> {
           password: password,
         );
       }
-    
+    } on FirebaseAuthException catch (e) {
+      String message = 'Authentication failed. Please try again.';
+      if (e.code == 'user-not-found' ||
+          e.code == 'wrong-password' ||
+          e.code == 'invalid-credential') {
+        message = 'Invalid email or password.';
+      } else if (e.code == 'invalid-email') {
+        message = 'Please enter a valid email address.';
+      } else if (e.code == 'email-already-in-use') {
+        message = 'An account already exists for this email.';
+      } else if (e.code == 'weak-password') {
+        message = 'The password provided is too weak.';
+      } else if (e.code == 'too-many-requests') {
+        message = 'Too many failed attempts. Try again later.';
+      }
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(message), backgroundColor: Colors.red),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
