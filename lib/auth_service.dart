@@ -21,8 +21,9 @@ class AuthService{
 
   Future<void> signUp(String email, String password)async{
     try{
-      await _auth.createUserWithEmailAndPassword(email: email: email.trim(),
-      password: password.trim(),
+      await _auth.createUserWithEmailAndPassword(
+        email: email.trim(),
+        password: password.trim(),
       );
     }on FirebaseAuthException catch(e){
       throw _mapError(e.code, isSignUp:true);
