@@ -57,7 +57,7 @@ class DbHelper {
 
     return await openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE products (
@@ -68,14 +68,24 @@ class DbHelper {
           )
         ''');
 
-        // Starter sample items on first install
+        await _createOutOfStockTable(db);
+
         await db.insert('products', {'code': '101', 'name': 'Fresh Milk 1L', 'price': 450.00});
         await db.insert('products', {'code': '102', 'name': 'White Bread', 'price': 180.00});
         await db.insert('products', {'code': '103', 'name': 'Ceylon Tea 100g', 'price': 350.00});
       },
+
+      onUpgrade:(db, oldVersion, newVersion)async{
+        if (oldVersion<2){
+          await db.execute('ATER TABLE products ADD COLUMN stock INTEGER NOT NULL DEFAULT 0 ');
+          await _createOutOfStockTable(db);
+        }
+      }
     );
   }
 
+
+ 
   Future<List<Product>> getAllProducts() async {
     final db = await database;
     final maps = await db.query('products', orderBy: 'code ASC');
