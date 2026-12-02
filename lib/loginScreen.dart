@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
     }catch(message){
       if(mounted){
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content:Text(message.toString()), backgroundColor:Color.red),
+          SnackBar(content:Text(message.toString()), backgroundColor:Colors.red),
         );
       }
     }finally{
@@ -97,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: _passwordController,
                     obscureText: _obscurePassword,
                     textInputAction: TextInputAction.done,
-                    onFieldSubmitted: (_) => _signIn(),
+                    onFieldSubmitted: (_) => _submit(),
                     decoration: InputDecoration(
                       labelText: 'Password',
                       prefixIcon: const Icon(Icons.lock_outline),
@@ -122,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   SizedBox(
                     height: 50,
                     child: ElevatedButton(
-                      onPressed: _isLoading ? null : _signIn,
+                      onPressed: _isLoading ? null : _submit,
                       child: _isLoading
                           ? const SizedBox(
                               height: 22,
