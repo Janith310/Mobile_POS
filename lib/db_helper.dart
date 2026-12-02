@@ -6,13 +6,15 @@ class Product {
   final String code;
   final String name;
   final double price;
-  int qty; // Active cart quantity (not saved in DB)
+  int stock;
+  int qty; 
 
   Product({
     this.id,
     required this.code,
     required this.name,
     required this.price,
+    this.stock=0,
     this.qty = 0,
   });
 
@@ -22,15 +24,17 @@ class Product {
       'code': code.trim(),
       'name': name.trim(),
       'price': price,
+      'stock':stock,
     };
   }
 
   factory Product.fromMap(Map<String, dynamic> map) {
     return Product(
-      id: map['id'] as int?,
-      code: map['code'] as String,
-      name: map['name'] as String,
-      price: (map['price'] as num).toDouble(),
+      id:map['id'] as int?,
+      code:map['code'] as String,
+      name:map['name'] as String,
+      price:(map['price'] as num).toDouble(),
+      stock:(map['stock'] as int?) ?? 0,
     );
   }
 }
