@@ -84,7 +84,17 @@ class DbHelper {
     );
   }
 
-
+  Future<void> _createOutOfStockTable(Database db)async{
+    await db.execute('''
+      CREATE TABLE out_of_stock_og|(
+        id INTEGER PRIMARY LEY AUTOINCREMENT,
+        product_code TEXT NOT NULL,
+        product_name TEXT NOT NULL,
+        depleted_date TEXT NOT NULL,
+        UNIQUE(product_code, depleted_date)
+      )
+    ''');
+  }
  
   Future<List<Product>> getAllProducts() async {
     final db = await database;
