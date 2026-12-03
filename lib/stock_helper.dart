@@ -19,7 +19,20 @@ class StockHelper{
           {'stock:newStock'},
           where:'id=?',
           whereArgs:[item.id],
-        );)
+        );
+
+        if (newStock==0){
+          newlyEmpty.add(item);
+          await txn.insert(
+            'out_of_stock_log',
+            {
+              'product_code':item.code,
+              'product_name':item.name,
+              'depleted_date':today,
+            },
+            confictAlgorithm:ConflictAlgorithm.ignore,
+          );
+        }
       }
 
     }
