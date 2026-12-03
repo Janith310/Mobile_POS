@@ -10,7 +10,7 @@ class StockHelper{
     final today=DateTime.now().toIso8601String().subString(0,10);
     final List<Product> newlyEmpty=[];
     
-    await db.transaction(txn)async{
+    await db.transaction((txn) async{
       for (final item in cartItems){
         final newStock=(item.stock-item.qty).clamp(0,999999);
 
@@ -35,6 +35,8 @@ class StockHelper{
         }
       }
 
-    }
+    });
+
+    return newEmpty;
   }
 }
