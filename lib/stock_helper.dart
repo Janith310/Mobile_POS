@@ -10,7 +10,7 @@ class StockHelper{
     final today=DateTime.now().toIso8601String().subString(0,10);
     final List<Product> newlyEmpty=[];
     
-    await db.transaction(txn)async{
+    await db.transaction((txn) async{
       for (final item in cartItems){
         final newStock=(item.stock-item.qty).clamp(0,999999);
 
@@ -30,11 +30,33 @@ class StockHelper{
               'product_name':item.name,
               'depleted_date':today,
             },
-            confictAlgorithm:ConflictAlgorithm.ignore,
+            conflictAlgorithm:ConflictAlgorithm.ignore,
           );
         }
       }
 
+    });
+
+    return newEmpty;
+  }
+
+  Future<void>restockProduct(Product, product, int addedQty)async{
+    final db=await DbHelper.instance.database;
+    final updatedStock=product.stock+addedQty;
+
+    await db.update(
+      'products',
+      {'stock':updatedStock},
+      where:'id=?',
+      whereArgs:[product.id],
+    );
+
+    if (updatedStock>0){
+      await db.delete(
+        'out_of_stock_log',
+        where:'product_code=?',
+        whereArgs:[product.code],
+      );
     }
   }
 }
