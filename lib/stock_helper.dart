@@ -7,7 +7,7 @@ class StockHelper{
 
   Future<List<Product>> deductedStockAfterSale(List<Product> cartItems)async{
     final db=await DbHelper.instance.database;
-    final today=DateTime.now().toIso8601String().subString(0,10);
+    final today=DateTime.now().toIso8601String().substring(0,10);
     final List<Product> newlyEmpty=[];
     
     await db.transaction((txn) async{
@@ -16,7 +16,7 @@ class StockHelper{
 
         await txn.update(
           'products',
-          {'stock:newStock'},
+          {'stock':newStock},
           where:'id=?',
           whereArgs:[item.id],
         );
@@ -58,5 +58,17 @@ class StockHelper{
         whereArgs:[product.code],
       );
     }
+  }
+
+  Future<List>>getTodayEmptyStocks()async{
+    final db=await DbHelper.instance.database;
+    final today=DateTime.now().toIso8601String().substring(0,10);
+
+    return await db.query(
+      'out_of_stock_log',
+      where:'depleted_date=?',
+      whereArgs:[today],
+      orderBy:'id DESC',
+    );
   }
 }
