@@ -30,7 +30,7 @@ class StockHelper{
               'product_name':item.name,
               'depleted_date':today,
             },
-            confictAlgorithm:ConflictAlgorithm.ignore,
+            conflictAlgorithm:ConflictAlgorithm.ignore,
           );
         }
       }
@@ -38,5 +38,25 @@ class StockHelper{
     });
 
     return newEmpty;
+  }
+
+  Future<void>restockProduct(Product, product, int addedQty)async{
+    final db=await DbHelper.instance.database;
+    final updatedStock=product.stock+addedQty;
+
+    await db.update(
+      'products',
+      {'stock':updatedStock},
+      where:'id=?',
+      whereArgs:[product.id],
+    );
+
+    if (updatedStock>0){
+      await db.delete(
+        'out_of_stock_log',
+        where:'product_code=?',
+        whereArgs:[product.code],
+      );
+    }
   }
 }
