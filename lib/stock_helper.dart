@@ -59,4 +59,16 @@ class StockHelper{
       );
     }
   }
+
+  Future<List>>getTodayEmptyStocks()async{
+    final db=await DbHelper.instance.database;
+    final today=DateTime.now().toIso8601String().substring(0,10);
+
+    return await db.query(
+      'out_of_stock_log',
+      where:'depleted_date=?',
+      whereArgs:[today],
+      orderBy:'id DESC',
+    );
+  }
 }
