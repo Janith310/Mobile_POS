@@ -407,7 +407,32 @@ class _BillingScreenState extends State<BillingScreen> {
                   ),
                   title: Text(item.name,
                       style: const TextStyle(fontWeight: FontWeight.w600)),
-                  subtitle: Text(item.price.toStringAsFixed(2)),
+                  subtitle: Text(
+                    '${item.price.toStringAsFixed(2)}  •  Stock: ${item.stock}',
+                    style: TextStyle(
+                      color: item.stock == 0 ? Colors.red : Colors.black54,
+                    ),
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.remove_circle_outline),
+                        onPressed: item.qty > 0
+                            ? () => setState(() => item.qty--)
+                            : null,
+                      ),
+                      Text('${item.qty}',
+                          style: const TextStyle(
+                              fontSize: 16, fontWeight: FontWeight.bold)),
+                      IconButton(
+                        icon: const Icon(Icons.add_circle_outline),
+                        onPressed: item.qty < item.stock
+                            ? () => setState(() => item.qty++)
+                            : null,
+                      ),
+                    ],
+                  ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
