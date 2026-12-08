@@ -66,6 +66,45 @@ class _BillingScreenState extends State<BillingScreen> {
     super.dispose();
   }
 
+  Future<void> _showDailyEmptyStockAlert() async {
+    final emptyList = await StockHelper.instance.getTodayEmptyStocks();
+    if (emptyList.isEmpty || !mounted) return;
+
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.warning_amber_rounded, color: Colors.red),
+            SizedBox(width: 8),
+            Text('Empty Stocks Today'),
+          ],
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: emptyList.length,
+            itemBuilder: (_, i) {
+              final row = emptyList[i];
+              return ListTile(
+                dense: true,
+                title: Text(row['product_name']),
+                subtitle: Text('Code: ${row['product_code']}'),
+              );
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
   // Load products from SQLite while keeping any current cart quantities
   Future<void> _loadProductsFromDb() async {
     final currentCart = {for (var p in _products) p.code: p.qty};
