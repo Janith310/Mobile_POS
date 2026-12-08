@@ -114,6 +114,16 @@ class _BillingScreenState extends State<BillingScreen> {
     );
 
     if (matchIndex != -1) {
+      final product = _products[matchIndex];
+      if (product.qty >= product.stock) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Only ${product.stock} in stock for ${product.name}.'),
+            backgroundColor: Colors.orange,
+          ),
+        );
+        return;
+      }
       setState(() {
         _products[matchIndex].qty++;
         _codeController.clear();
