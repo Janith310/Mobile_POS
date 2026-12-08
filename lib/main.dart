@@ -159,6 +159,26 @@ class _BillingScreenState extends State<BillingScreen> {
       _products.fold(0.0, (sum, item) => sum + (item.price * item.qty));
 
   Future<void> _printReceipt() async {
+    await PrintBluetoothThermal.writeBytes(bytes);
+
+      final newlyEmpty =
+          await StockHelper.instance.deductStockAfterSale(cartItems);
+
+      for (var p in _products) {
+        p.qty = 0;
+      }
+      await _loadProductsFromDb();
+
+      if (newlyEmpty.isNotEmpty && mounted) {
+        final names = newlyEmpty.map((e) => e.name).join(', ');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Out of stock today: $names'),
+            backgroundColor: Colors.redAccent,
+            duration: const Duration(seconds: 4),
+          ),
+        );
+      }
     final cartItems = _products.where((p) => p.qty > 0).toList();
     if (cartItems.isEmpty) return;
 
