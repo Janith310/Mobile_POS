@@ -61,6 +61,14 @@ class _ManageProductsScreenState extends State<ManageProductsScreen> {
                 hintText: 'e.g. 290.00',
               ),
             ),
+            TextField(
+                controller: stockCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Initial / Current Stock',
+                  border: OutlineInputBorder(),
+                ),
+              ),
           ],
         ),
         actions: [
