@@ -363,6 +363,12 @@ class _BillingScreenState extends State<BillingScreen> {
             tooltip: 'Connect Printer',
             onPressed: _showPrinterDialog,
           ),
+
+          IconButton(
+            icon: const Icon(Icons.warning_amber_rounded),
+            tooltip: 'Daily Empty Stock',
+            onPressed: _showDailyEmptyStockAlert,
+          ),
         ],
       ),
       body: Column(
