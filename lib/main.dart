@@ -56,6 +56,7 @@ class _BillingScreenState extends State<BillingScreen> {
     super.initState();
     _loadProductsFromDb();
     _initBluetooth();
+    _showDailyEmptyStockAlert();
   }
 
   @override
