@@ -121,4 +121,11 @@ class DbHelper {
     final db = await database;
     return await db.delete('products', where: 'id = ?', whereArgs: [id]);
   }
+
+  Future<void>resetForTest()async{
+    if (_database!=null){
+      await _database!.close();
+      _database=null;
+    }
+  }
 }
