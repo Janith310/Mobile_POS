@@ -31,7 +31,7 @@ class StockHelper{
               'depleted_date':today,
             },
             conflictAlgorithm:ConflictAlgorithm.ignore,
-          );
+          );vs
         }
       }
 
