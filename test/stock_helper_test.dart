@@ -19,3 +19,31 @@ void main() {
   tearDownAll(() async {
     await DbHelper.instance.resetForTest();
   });
+
+  group('StockHelper Unit Tests', () {
+    test('deductStockAfterSale reduces stock and logs items that reach 0',
+        () async {
+      // 1. Arrange: Insert two products (one will remain in stock, one will hit 0)
+      final milkId = await DbHelper.instance.insertProduct(
+        Product(code: '101', name: 'Fresh Milk 1L', price: 450.0, stock: 10),
+      );
+      final breadId = await DbHelper.instance.insertProduct(
+        Product(code: '102', name: 'White Bread', price: 180.0, stock: 3),
+      );
+
+      final cart = [
+        Product(
+            id: milkId,
+            code: '101',
+            name: 'Fresh Milk 1L',
+            price: 450.0,
+            stock: 10,
+            qty: 4),
+        Product(
+            id: breadId,
+            code: '102',
+            name: 'White Bread',
+            price: 180.0,
+            stock: 3,
+            qty: 3),
+      ];
