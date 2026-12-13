@@ -4,8 +4,18 @@ import 'package:flutter_application_1/db_helper.dart';
 import 'package:flutter_application_1/stock_helper.dart';
 
 void main() {
-  // Initialize FFI once for desktop VM SQLite execution
   setUpAll(() {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
+
+  });
+
+  setUp(() async {
+    final db = await DbHelper.instance.database;
+    await db.delete('products');
+    await db.delete('out_of_stock_log');
+  });
+
+  tearDownAll(() async {
+    await DbHelper.instance.resetForTest();
   });
