@@ -47,3 +47,10 @@ void main() {
             stock: 3,
             qty: 3),
       ];
+
+      // 2. Act: Process checkout deduction
+      final newlyEmpty = await StockHelper.instance.deductStockAfterSale(cart);
+
+      // 3. Assert: Verify returned depleted list
+      expect(newlyEmpty.length, 1);
+      expect(newlyEmpty.first.code, '102');
