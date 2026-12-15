@@ -70,7 +70,6 @@ void main() {
 
     test('restockProduct adds inventory and clears item from out_of_stock_log',
         () async {
-      // 1. Arrange: Product starts at 0 stock and is logged as empty
       final teaId = await DbHelper.instance.insertProduct(
         Product(code: '103', name: 'Ceylon Tea', price: 350.0, stock: 2),
       );
@@ -82,3 +81,18 @@ void main() {
         stock: 2,
         qty: 2,
       );
+
+      await StockHelper.instance.deductStockAfterSale([depletedItem]);
+      expect((await StockHelper.instance.getTodayEmptyStocks()).length, 1);
+
+      // 2. Act: Restock 15 units
+      depletedItem.stock = 0;
+      await StockHelper.instance.restockProduct(depletedItem, 15);
+
+      // 3. Assert: Stock is 15 and item is removed from today's empty stock log
+      final products = await DbHelper.instance.getAllProducts();
+      expect(products.first.stock, 15);
+      expect(await StockHelper.instance.getTodayEmptyStocks(), isEmpty);
+    });
+  });
+}
