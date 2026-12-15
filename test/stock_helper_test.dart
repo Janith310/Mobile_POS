@@ -67,4 +67,18 @@ void main() {
       expect(emptyReport.first['product_code'], '102');
       expect(emptyReport.first['product_name'], 'White Bread');
     });
-    
+
+    test('restockProduct adds inventory and clears item from out_of_stock_log',
+        () async {
+      // 1. Arrange: Product starts at 0 stock and is logged as empty
+      final teaId = await DbHelper.instance.insertProduct(
+        Product(code: '103', name: 'Ceylon Tea', price: 350.0, stock: 2),
+      );
+      final depletedItem = Product(
+        id: teaId,
+        code: '103',
+        name: 'Ceylon Tea',
+        price: 350.0,
+        stock: 2,
+        qty: 2,
+      );
