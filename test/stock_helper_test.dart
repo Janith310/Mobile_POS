@@ -6,7 +6,7 @@ import 'package:flutter_application_1/stock_helper.dart';
 void main() {
   setUpAll(() {
     sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
+    databaseFactory=databaseFactoryFfi;
 
   });
 
@@ -48,9 +48,13 @@ void main() {
             qty: 3),
       ];
 
-      // 2. Act: Process checkout deduction
+      
       final newlyEmpty = await StockHelper.instance.deductStockAfterSale(cart);
 
-      // 3. Assert: Verify returned depleted list
+      
       expect(newlyEmpty.length, 1);
       expect(newlyEmpty.first.code, '102');
+
+      final updatedProducts = await DbHelper.instance.getAllProducts();
+      final milk = updatedProducts.firstWhere((p) => p.code == '101');
+      final bread = updatedProducts.firstWhere((p) => p.code == '102');
