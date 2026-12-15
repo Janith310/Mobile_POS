@@ -58,3 +58,13 @@ void main() {
       final updatedProducts = await DbHelper.instance.getAllProducts();
       final milk = updatedProducts.firstWhere((p) => p.code == '101');
       final bread = updatedProducts.firstWhere((p) => p.code == '102');
+
+      expect(milk.stock, 6);
+      expect(bread.stock, 0);
+
+      final emptyReport = await StockHelper.instance.getTodayEmptyStocks();
+      expect(emptyReport.length, 1);
+      expect(emptyReport.first['product_code'], '102');
+      expect(emptyReport.first['product_name'], 'White Bread');
+    });
+    
